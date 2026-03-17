@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Landrace Programme — Crooked Farmz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   THE LANDRACE PROGRAMME — Open-Source Template
+   Built for Crooked Farmz, East York Toronto
+   Version 1 · March 2026
+
+   OPEN SOURCE USE:
+   Fork this file and replace everything in the CONFIG block.
+   The engine below the config renders everything automatically.
+   No framework. No build step. Upload index.html and go.
+
+   HTML FORMATTING in any text field:
+     Bold:         <strong>text</strong>
+     Italic:       <em>text</em>
+     Link:         <a href="url">text</a>
+     Line break:   <br>
+
+   IMAGES:
+   Upload to your GitHub repo and set the URLs in CONFIG.images.
+   All images degrade gracefully if missing.
+   ============================================================ */
+
+const CONFIG = {
+
+  /* ── FARM IDENTITY ───────────────────────────────────────── */
+  farm: {
+    name:     "Crooked Farmz",
+    location: "East York, Toronto · Zone 6b",
+    tagline:  "We must heal the soil. It's that simple.",
+    website:  "https://crookedfarmz.net",
+    email:    "info@crookedfarmz.net",
+    phone:    "416.669.1997",
+    acknowledgment: "Treaty 13 territory · Dish With One Spoon wampum · <em>Mni wiconi — water is life</em>"
+  },
+
+  /* ── PAGE METADATA ───────────────────────────────────────── */
+  meta: {
+    eyebrow:  "Crooked Farmz · East York, ON · Season 2026 onward",
+    headline: "The Landrace<br>Programme",
+    deck:     "A multi-generational seed selection project rooted in<br>living soil, regenerative practice, and ecological adaptation.",
+    version:  "Version 1 · March 2026"
+  },
+
+  /* ── IMAGES ──────────────────────────────────────────────── */
+  images: {
+    hero:        { url: "https://crookedfarmz.github.io/landrace/hero.jpg",    alt: "Crooked Farmz — Lunar Garden seed saving" },
+    divider:     { url: "https://crookedfarmz.github.io/landrace/divider.jpg", alt: "Crooked Farmz growing beds" },
+    logo:        { url: "https://crookedfarmz.github.io/landrace/logo.png",    alt: "Crooked Farmz" },
+  },
+
+  /* ── SECTION NAV ─────────────────────────────────────────── */
+  sections: [
+    { id: "s-what",       num: 1, label: "What & Why",      color: "#4A7C25" },
+    { id: "s-candidates", num: 2, label: "Candidates",      color: "#2D5016" },
+    { id: "s-crossing",   num: 3, label: "Crossing Matrix", color: "#4a235a" },
+    { id: "s-cycle",      num: 4, label: "Annual Cycle",    color: "#C8A96E" },
+    { id: "s-protocol",   num: 5, label: "Protocols",       color: "#8B3A1A" },
+    { id: "s-plan",       num: 6, label: "Multi-Year Plan", color: "#1C1208" }
+  ],
+
+  /* ── DEFINITION ──────────────────────────────────────────── */
+  definition: {
+    term: "What is a landrace?",
+    body: `A landrace is a <strong>population</strong>, not a variety — a living community of plants shaped over generations by a specific place, a specific farmer, and a specific set of growing conditions. Where a commercial variety is frozen at a moment of selection and reproduced identically year after year, a landrace breathes. It adapts. It remembers.`,
+    quote: `"Food and medicine are not two different things: they are the front and back of one body."`,
+    quoteAttrib: "Masanobu Fukuoka, <em>The One-Straw Revolution</em>, 1978"
+  },
+
+  /* ── THREE PRINCIPLES ────────────────────────────────────── */
+  principles: [
+    {
+      num: "01",
+      title: "Soil selects the seed",
+      body: "Plants grown in living soil — compost tea inoculated, no-till, mycorrhizal — accumulate epigenetic marks over generations. A seed saved from this context carries a biological relationship with this specific microbiome. That relationship cannot be purchased from a catalogue."
+    },
+    {
+      num: "02",
+      title: "Crossing is a tool",
+      body: "At farm scale, full isolation between varieties is not feasible. Crossing is embraced as selection material, not contamination. Every novel cross is a candidate. The programme selects for performance, not purity."
+    },
+    {
+      num: "03",
+      title: "Records are the programme",
+      body: "An undocumented seed is a seed without history. Every saved packet must record: variety, growing context, generation, date, one observed trait. Without documentation, selection is random. With it, it compounds."
+    }
+  ],
+
+  /* ── LANDRACE CANDIDATES ─────────────────────────────────── */
+  candidates: [
+    /* Each entry: name, crop, provenance, generation, tags (array of {label, type}),
+       priority (1=high 2=mid 3=obs), action2026 */
+    {
+      name: "Roma Paste (CF saved)",
+      crop: "Tomato",
+      provenance: "LG 2025 — natural farming, dryland, compost tea + FPJ only, woodchip mulch, no trellis, no-till",
+      generation: "F2+, CF selected",
+      tags: [{ label: "LG field", type: "lg" }, { label: "natural farming", type: "saved" }],
+      priority: 1,
+      action: "Mark 3–5 plants. Save from all. Most advanced CF-selected tomato line."
+    },
+    {
+      name: "Grandma Climen Haga",
+      crop: "Tomato",
+      provenance: "EFAO Seed Exchange 2026 — Ontario ecological farming network",
+      generation: "Unknown / adapted",
+      tags: [{ label: "FC Bed 1 field", type: "field" }],
+      priority: 1,
+      action: "First season. Observe. Save from 2–3 strongest plants. Label CF F1."
+    },
+    {
+      name: "Early Girl",
+      crop: "Tomato",
+      provenance: "Evergreen Brick Works Seedy Saturday 2026",
+      generation: "Unknown / OP",
+      tags: [{ label: "FC Bed 1", type: "field" }, { label: "WP bucket", type: "bucket" }],
+      priority: 2,
+      action: "Split field/bucket. Save from best plant in each context. Note environment."
+    },
+    {
+      name: "Kabocha (Zawadi 2025)",
+      crop: "C. maxima squash",
+      provenance: "Grown by Zawadi Farm 2025 with CF compost tea — microbiome potentially enmeshed in seed",
+      generation: "F2, CF microbiome",
+      tags: [{ label: "LG mounds", type: "lg" }, { label: "~350 seeds", type: "saved" }],
+      priority: 1,
+      action: "Primary maxima pool. Let cross freely with Red Kuri + Kojinut. Save from 2–3 best fruits."
+    },
+    {
+      name: "Red Kuri (CF 2023 LG)",
+      crop: "C. maxima squash",
+      provenance: "CF grown 2023, Lunar Garden, natural farming conditions",
+      generation: "F3+, CF selected",
+      tags: [{ label: "LG mounds", type: "lg" }, { label: "25 seeds only", type: "saved" }],
+      priority: 1,
+      action: "Germination test Feb 2027. 25 seeds — handle carefully. Save from best 1–2 fruits."
+    },
+    {
+      name: "Kojinut (CF 2023)",
+      crop: "C. maxima × moschata",
+      provenance: "CF grown 2023 — interspecific moschata × maxima hybrid; actively segregating",
+      generation: "F2, segregating",
+      tags: [{ label: "LG mounds", type: "lg" }, { label: "~100 seeds", type: "saved" }],
+      priority: 1,
+      action: "Actively segregating. Document all offspring. Select best from diverse F2 pool."
+    },
+    {
+      name: "Lofthouse Moschata",
+      crop: "C. moschata squash",
+      provenance: "Hawthorn Farm Organic — pre-existing landrace selection",
+      generation: "Landrace",
+      tags: [{ label: "LG separate mounds", type: "lg" }],
+      priority: 2,
+      action: "First season. Keep separate from maxima pool. Observe. Save from best fruit."
+    },
+    {
+      name: "CF Jalapeño (saved)",
+      crop: "Pepper — hot",
+      provenance: "CF grown and saved — multiple seasons of LT selection",
+      generation: "F3+, LT selected",
+      tags: [{ label: "LT heat tunnel", type: "lt" }],
+      priority: 1,
+      action: "Most advanced hot pepper line. Mark 2–3 best LT plants. Continue LT selection pressure."
+    },
+    {
+      name: "Sugar Rush Stripey",
+      crop: "Pepper — hot",
+      provenance: "EFAO Seed Exchange 2026 — Ontario ecological farming network",
+      generation: "Unknown / adapted",
+      tags: [{ label: "LT heat tunnel", type: "lt" }],
+      priority: 1,
+      action: "First season. Cross with Jalapeño welcome. Save from best fruiting plant."
+    },
+    {
+      name: "Ancho Poblano",
+      crop: "Pepper — hot",
+      provenance: "Saturday Seed Co. — Mexican landrace origin",
+      generation: "Heritage",
+      tags: [{ label: "LT heat tunnel", type: "lt" }],
+      priority: 2,
+      action: "5 plants. Save from strongest fruiting plant only."
+    },
+    {
+      name: "Field sweet pepper line",
+      crop: "Pepper — sweet",
+      provenance: "Green Bell (Seedy Sat.), Stoplight, Lipstick, Golden Star (Hawthorn/William Dam)",
+      generation: "Various / commercial",
+      tags: [{ label: "FC Bed 2 field", type: "field" }],
+      priority: 3,
+      action: "Observation only. Save from exceptional plants. Full selection begins 2027."
+    }
+  ],
+
+  /* ── CROSSING MATRIX ─────────────────────────────────────── */
+  /* Each species: name, subtext, crosses = array matching species order */
+  /* cross types: yes / no / rare / self / note */
+  crossingMatrix: {
+    note: "Pepper note: all CF varieties are <em>C. annuum</em> — all cross freely. Sweet × hot crosses affect <strong>seed only</strong>, not this season's fruit.",
+    species: [
+      { name: "C. maxima", sub: "Kabocha, Red Kuri, Kojinut", role: "Primary landrace pool" },
+      { name: "C. moschata", sub: "Lofthouse, Butternut", role: "Parallel line" },
+      { name: "C. pepo", sub: "Zucchini (FC Bed 3)", role: "Commercial only" }
+    ],
+    crosses: [
+      /* [maxima, moschata, pepo] for each species row */
+      [{ type:"yes", label:"✓ Cross freely", sub:"LANDRACE ENGINE" },{ type:"rare", label:"~ Rarely", sub:"Kojinut bridge" },{ type:"no", label:"✗ No cross" }],
+      [{ type:"rare", label:"~ Rarely" },{ type:"yes", label:"✓ Cross freely", sub:"Parallel line" },{ type:"no", label:"✗ No cross" }],
+      [{ type:"no", label:"✗ No cross" },{ type:"no", label:"✗ No cross" },{ type:"yes", label:"✓ Pepo only", sub:"Not in programme" }]
+    ]
+  },
+
+  /* ── ANNUAL CYCLE ────────────────────────────────────────── */
+  cycle: [
+    { icon: "🌱", label: "Sow",          sub: "Mar–May" },
+    { icon: "👁",  label: "Observe",      sub: "Jun–Aug" },
+    { icon: "🏷",  label: "Mark",         sub: "Jul–Aug" },
+    { icon: "🍅",  label: "Ripen",        sub: "Aug–Oct" },
+    { icon: "💧",  label: "Extract",      sub: "Sep–Oct" },
+    { icon: "🌬",  label: "Dry",          sub: "Oct–Nov" },
+    { icon: "📋",  label: "Label+Store",  sub: "Nov" },
+    { icon: "🧪",  label: "Test Germ.",   sub: "Feb" }
+  ],
+
+  /* ── SEED PACKET SPEC ────────────────────────────────────── */
+  packetFields: [
+    { label: "Crop + variety name",  detail: "or cross description if parents are known" },
+    { label: "Growing context",      detail: "Space code (LG/FC/LT/CF) + field or container" },
+    { label: "Generation estimate",  detail: "F1, F2, CF Year 1, CF Year 3, etc." },
+    { label: "Harvest date + year",  detail: "Month and year is sufficient" },
+    { label: "One observed trait",   detail: "The reason this plant was selected" },
+    { label: "Germination test",     detail: "Date tested + % rate — fill in February" }
+  ],
+
+  /* ── EXTRACTION PROTOCOLS ────────────────────────────────── */
+  protocols: [
+    {
+      crop: "Tomatoes",
+      color: "#9b2a14",
+      method: "Fermentation method",
+      steps: [
+        { num: "01", head: "Select",     body: "Mark 3–5 best plants with a stake Jul–Aug. Do not harvest seed fruits." },
+        { num: "02", head: "Ripen",      body: "Leave 2–3 fruits fully soft — past eating stage, deeply coloured." },
+        { num: "03", head: "Ferment",    body: "Seeds + gel in jar with water. 2–3 days at room temp until mould forms." },
+        { num: "04", head: "Rinse+Dry",  body: "Rinse thoroughly. Dry flat on paper plate 1–2 weeks. No direct heat." },
+        { num: "05", head: "Store",      body: "Paper envelope, cool dark dry. Test germination rate each February." }
+      ]
+    },
+    {
+      crop: "Squash",
+      color: "#4a235a",
+      method: "Wash and dry method",
+      steps: [
+        { num: "01", head: "Photograph", body: "Every selected fruit before cutting. Note mound number." },
+        { num: "02", head: "Extract",    body: "Scrape seeds into strainer. Remove all pulp and fibre." },
+        { num: "03", head: "Rinse",      body: "Rinse well under running water. Pat dry gently." },
+        { num: "04", head: "Dry",        body: "Flat on paper, 2–3 weeks. No direct heat or sun." },
+        { num: "05", head: "Store",      body: "Paper envelope. Squash seed viable 4–6 years under good storage." }
+      ]
+    },
+    {
+      crop: "Peppers",
+      color: "#e65100",
+      method: "Dry extraction — no fermentation needed",
+      steps: [
+        { num: "01", head: "Fully ripe", body: "All peppers turn red when seed-ripe — including varieties that are eaten green." },
+        { num: "02", head: "Extract",    body: "Cut fruit, scrape seeds onto paper plate or into strainer." },
+        { num: "03", head: "Dry",        body: "2–3 weeks in warm location. Fermentation not required." },
+        { num: "04", head: "Label",      body: "Variety or cross, environment, observed trait. Hot: wash hands after." },
+        { num: "05", head: "Store",      body: "Paper envelope. Viable 2–3 years. Test germination each February." }
+      ]
+    }
+  ],
+
+  /* ── MULTI-YEAR PLAN ─────────────────────────────────────── */
+  multiYearPlan: [
+    {
+      year: "2026",
+      title: "Year 1 — Observation & First Selection",
+      color: "#4A7C25",
+      goals: [
+        { crop: "Tomato", color: "#9b2a14", text: "Mark best Roma Paste plants in LG. First season Grandma Climen Haga + Early Girl. Save from marked plants only." },
+        { crop: "Squash", color: "#4a235a", text: "LG maxima pool crossing begins. Germination test Red Kuri. Document all Kojinut segregation. Lofthouse on separate mounds." },
+        { crop: "Pepper", color: "#e65100", text: "CF Jalapeño continues LT selection. Sugar Rush Stripey first season. Embrace Jalapeño × Sugar Rush crosses." }
+      ]
+    },
+    {
+      year: "2027",
+      title: "Year 2 — First Grow-Out & Sorting",
+      color: "#00796b",
+      goals: [
+        { crop: "Tomato", color: "#9b2a14", text: "Grow saved lines alongside commercial backup. Introduce Brix refractometer. Look for crossing offspring. Name standout lines." },
+        { crop: "Squash", color: "#4a235a", text: "F2 Kojinut and Kabocha × Red Kuri crosses express fully. Taste every fruit. Select 2–3 best from diverse pool." },
+        { crop: "Pepper", color: "#e65100", text: "Jalapeño × Sugar Rush F2 may appear. Document flavour and container performance. Name promising lines." }
+      ]
+    },
+    {
+      year: "2028–30",
+      title: "Years 3–5 — Stabilisation & Naming",
+      color: "#4a235a",
+      goals: [
+        { crop: "All lines", color: "#2D5016", text: "Selected populations stabilise toward CF conditions. Discontinue underperformers. Target: 1 named tomato, 1 named squash, 1 named hot pepper line — ready for EFAO Seed Exchange by 2030." }
+      ]
+    },
+    {
+      year: "2030+",
+      title: "Long-Term Vision",
+      color: "#1C1208",
+      goals: [
+        { crop: "Heritage", color: "#6b4226", text: "A seed heritage that cannot be purchased or replicated — carrying the accumulated ecological intelligence of this specific place, this soil, these hands. Shareable through the seed exchange network that produced many of the founding lines." }
+      ]
+    }
+  ],
+
+  /* ── PHILOSOPHY CLOSER ───────────────────────────────────── */
+  closerQuote: "The goal is not to improve on nature. The goal is to become part of it.",
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  footerLinks: [
+    { label: "crookedfarmz.net", url: "https://crookedfarmz.net" },
+    { label: "LocalLine shop", url: "https://crookedfarmz.localline.ca" },
+    { label: "Instagram", url: "https://instagram.com/crookedfarmz" }
+  ]
+
+};
+/* ============================================================
+   END CONFIG — rendering engine below. Fork freely.
+   Replace CONFIG values; the engine handles everything else.
+   ============================================================ */
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gd:#2D5016;--gm:#4A7C25;
+  --bg:#F7F4EE;--bgc:#EFEBE2;
+  --tx:#1C1208;--txm:#4A3F2F;--txmu:#7A6E5E;
+  --st:#C8A96E;--stl:#F0E6CC;--ru:#8B3A1A;
+  --bd:#C4B99A;
+  --serif:'Playfair Display',Georgia,serif;
+  --body:'Source Serif 4',Georgia,serif;
+  --nav-w:160px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--tx);line-height:1.75;font-size:17px}
+
+/* ── SIDEBAR NAV ── */
+.sidenav{position:fixed;left:0;top:50%;transform:translateY(-50%);width:var(--nav-w);z-index:100;padding:1rem 0;display:flex;flex-direction:column;gap:4px}
+.snav-item{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 0;cursor:pointer;text-decoration:none;opacity:0.4;transition:opacity 0.2s}
+.snav-item:hover{opacity:0.85}
+.snav-item.active{opacity:1}
+.snav-bar{width:4px;height:32px;border-radius:0 3px 3px 0;flex-shrink:0;transition:width 0.2s}
+.snav-item.active .snav-bar{width:6px}
+.snav-label{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--tx);line-height:1.2;white-space:nowrap}
+.snav-num{font-family:var(--serif);font-size:11px;color:var(--txmu);margin-right:1px}
+.mobile-nav{display:none;position:fixed;top:0;left:0;width:100%;height:5px;z-index:200;flex-direction:row}
+.mob-seg{flex:1;opacity:0.35;transition:opacity 0.2s}
+.mob-seg.active{opacity:1}
+
+/* ── LAYOUT ── */
+.pw{max-width:700px;margin:0 auto 0 var(--nav-w);padding:0 1.5rem 5rem}
+.section-anchor{padding-top:2.5rem}
+
+/* ── HERO ── */
+.hero-img{width:calc(100% + 3rem);margin-left:-1.5rem;display:block;max-height:400px;object-fit:cover;object-position:center}
+.hero-ph{width:calc(100% + 3rem);margin-left:-1.5rem;height:260px;background:linear-gradient(135deg,#1e3a1a 0%,#2D5016 50%,#4A7C25 100%);display:flex;align-items:center;justify-content:center}
+.hero-ph span{font-family:var(--serif);font-size:1rem;color:rgba(255,255,255,0.5);font-style:italic}
+
+/* ── SECTION STRIP ── */
+.section-strip{display:flex;align-items:center;gap:12px;margin-bottom:1.75rem;padding-bottom:1rem;border-bottom:1px solid var(--bd)}
+.strip-bar{width:5px;height:44px;border-radius:3px;flex-shrink:0}
+.strip-num{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--bd);line-height:1;flex-shrink:0}
+.strip-label{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--txmu);line-height:1.3}
+
+/* ── MASTHEAD ── */
+.mast{text-align:center;margin-bottom:2rem}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gm);font-weight:600;margin-bottom:.75rem;display:block}
+.mast h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:600;line-height:1.15;color:var(--tx);margin-bottom:.75rem}
+.deck{font-size:1.05rem;font-style:italic;color:var(--txm);max-width:480px;margin:0 auto;line-height:1.65}
+.ver{font-size:.78rem;color:var(--txmu);margin-top:.5rem}
+
+/* ── DEFINITION CARD ── */
+.def-card{border-left:3px solid var(--st);padding:1rem 1.25rem;margin-bottom:2rem;background:var(--stl);border-radius:0 6px 6px 0}
+.def-term{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--tx);margin-bottom:.5rem}
+.def-body{font-size:1rem;color:var(--txm);line-height:1.75;margin-bottom:.75rem}
+.def-quote{font-style:italic;font-size:.95rem;color:var(--txm);border-top:1px solid var(--bd);padding-top:.6rem;margin-top:.25rem}
+.def-quote cite{display:block;font-size:.8rem;color:var(--txmu);font-style:normal;margin-top:.3rem}
+
+/* ── PRINCIPLES ── */
+.principles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.pcard{background:var(--bgc);border:1px solid var(--bd);border-top:3px solid var(--gm);border-radius:0 0 6px 6px;padding:1rem}
+.pnum{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--gm);line-height:1;margin-bottom:.3rem}
+.ptitle{font-size:.9rem;font-weight:600;color:var(--tx);margin-bottom:.4rem;font-family:var(--serif)}
+.pbody{font-size:.82rem;color:var(--txm);line-height:1.6}
+
+/* ── DIVIDER ── */
+.divider-wrap{margin:2.5rem -1.5rem}
+.divider-img{width:100%;max-height:280px;object-fit:cover;object-position:center;display:block}
+.divider-ph{width:100%;height:120px;background:linear-gradient(90deg,#1C1208 0%,#2D5016 100%);display:flex;align-items:center;justify-content:center}
+.divider-ph span{font-family:var(--serif);font-size:1rem;color:rgba(255,255,255,0.4);font-style:italic}
+
+/* ── CANDIDATE TABLE ── */
+.cand-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-bottom:1.5rem}
+.cand-table th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txmu);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;background:var(--bgc)}
+.cand-table td{padding:7px 8px;border-bottom:1px solid var(--bgc);color:var(--txm);vertical-align:top;line-height:1.45}
+.cand-table tr:nth-child(even) td{background:#faf8f4}
+.cand-name{font-weight:600;color:var(--tx);font-size:.88rem}
+.priority{display:inline-flex;gap:2px}
+.star-on{color:var(--gm);font-size:.9rem}
+.star-off{color:#ddd;font-size:.9rem}
+.tag{display:inline-block;font-size:.68rem;padding:1px 6px;border-radius:3px;margin:1px 2px 1px 0;font-family:var(--body);font-weight:600;letter-spacing:.03em;white-space:nowrap}
+.tag-field {background:#e8f5e0;color:#2D5016;border:1px solid #c5e0a8}
+.tag-lt    {background:#fff3e0;color:#e65100;border:1px solid #ffcc80}
+.tag-bucket{background:#e0f2f1;color:#00796b;border:1px solid #80cbc4}
+.tag-lg    {background:#f3e5f5;color:#4a235a;border:1px solid #ce93d8}
+.tag-saved {background:#fff8e1;color:#6b4226;border:1px solid #ffe082}
+
+/* ── CROSSING MATRIX ── */
+.matrix-card{background:#fff;border:1px solid var(--bd);border-radius:6px;overflow:hidden;margin-bottom:1.5rem}
+.matrix-inner{padding:1.25rem}
+.matrix-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.matrix-table th{padding:6px 10px;font-size:.75rem;text-align:center;font-family:var(--body);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txmu)}
+.matrix-table .row-head{text-align:left;font-size:.82rem;padding:8px 10px;background:var(--bgc)}
+.mx-yes {background:#c8e6c9;color:#1b5e20;font-weight:600;text-align:center;padding:8px 10px;font-size:.78rem;border:1px solid #a5d6a7}
+.mx-no  {background:#ffcdd2;color:#b71c1c;text-align:center;padding:8px 10px;font-size:.78rem;border:1px solid #ef9a9a}
+.mx-rare{background:#fff9c4;color:#f57f17;text-align:center;padding:8px 10px;font-size:.78rem;border:1px solid #fff176}
+.mx-sub {display:block;font-size:.7rem;font-weight:400;opacity:.8;margin-top:1px}
+.matrix-note{padding:.75rem 1.25rem;background:var(--bgc);border-top:1px solid var(--bd);font-size:.82rem;color:var(--txmu);font-style:italic}
+
+/* ── CYCLE ── */
+.cycle-wrap{background:var(--bgc);border:1px solid var(--bd);border-radius:6px;padding:1.25rem;margin-bottom:1.5rem}
+.cycle-steps{display:flex;align-items:stretch;justify-content:center;gap:4px;flex-wrap:nowrap}
+.cstep{background:var(--gd);border-radius:4px;padding:8px 6px;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cstep .icon{font-size:1.1rem;line-height:1}
+.cstep .clabel{font-family:var(--body);font-size:.62rem;color:#c5e0a8;letter-spacing:.04em;text-transform:uppercase;font-weight:600;line-height:1.2}
+.cstep .csub{font-size:.58rem;color:rgba(197,224,168,.55)}
+.carrow{color:var(--gm);font-size:1rem;display:flex;align-items:center;flex-shrink:0}
+
+/* ── PACKET SPEC ── */
+.packet-card{background:var(--stl);border:1.5px dashed var(--st);border-radius:6px;padding:1.25rem;margin-bottom:1.5rem}
+.packet-title{font-family:var(--serif);font-size:1rem;font-weight:600;color:var(--ru);margin-bottom:.85rem}
+.packet-fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .75rem}
+.pfield{display:flex;gap:.5rem;align-items:flex-start}
+.pfnum{width:20px;height:20px;border-radius:50%;background:var(--ru);color:#fff;font-size:.7rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-family:var(--body)}
+.pflabel{font-size:.82rem;font-weight:600;color:var(--tx);line-height:1.3}
+.pfdetail{font-size:.75rem;color:var(--txmu);font-style:italic;line-height:1.4}
+
+/* ── PROTOCOL ── */
+.proto-block{margin-bottom:1.25rem}
+.proto-head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.6rem}
+.proto-crop{font-family:var(--serif);font-size:1rem;font-weight:600}
+.proto-method{font-size:.78rem;color:var(--txmu);font-style:italic}
+.proto-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.pstep{background:var(--bgc);border:1px solid var(--bd);border-radius:4px;padding:.5rem .4rem;text-align:center}
+.psnum{font-family:var(--serif);font-size:1.1rem;font-weight:600;line-height:1;margin-bottom:2px}
+.pshead{font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txmu);margin-bottom:3px;font-family:var(--body)}
+.psbody{font-size:.7rem;color:var(--txm);line-height:1.45}
+
+/* ── YEAR PLAN ── */
+.year-block{border:1px solid var(--bd);border-top:3px solid var(--gm);border-radius:0 0 6px 6px;padding:1rem;margin-bottom:.75rem}
+.year-head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.75rem;flex-wrap:wrap}
+.year-yr{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--tx)}
+.year-title{font-size:.78rem;color:var(--txmu);font-style:italic}
+.goal-row{display:grid;grid-template-columns:80px 1fr;gap:.5rem;margin-bottom:.4rem;align-items:start}
+.gcrop{font-size:.65rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#fff;border-radius:3px;padding:3px 6px;text-align:center;font-family:var(--body);line-height:1.3}
+.gtext{font-size:.83rem;color:var(--txm);line-height:1.5}
+
+/* ── CLOSER QUOTE ── */
+.closer{text-align:center;padding:2rem 1.5rem;background:var(--gd);border-radius:6px;margin:2rem 0}
+.closer p{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#c5e0a8;line-height:1.65}
+
+/* ── LOGO BOTTOM ── */
+.logo-bottom{text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--bd);margin-top:2rem}
+.logo-bottom img{max-height:120px;max-width:320px;object-fit:contain}
+.logo-fb{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--gd);display:none}
+
+/* ── FOOTER ── */
+.pgfoot{text-align:center;padding:.75rem 0 2.5rem;font-size:.82rem;color:var(--txmu);font-style:italic;line-height:1.9}
+.pgfoot a{color:var(--gm);text-decoration:none}
+
+/* ── SLBL / UTL ── */
+.slbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--txmu);font-weight:600;margin-bottom:.6rem;display:block}
+
+/* ── RESPONSIVE ── */
+@media(max-width:820px){
+  :root{--nav-w:0px}
+  .sidenav{display:none}
+  .mobile-nav{display:flex}
+  .pw{margin:0 auto;padding-top:10px}
+}
+@media(max-width:580px){
+  .principles-grid{grid-template-columns:1fr}
+  .proto-steps{grid-template-columns:repeat(3,1fr)}
+  .cycle-steps{flex-wrap:wrap}
+  .goal-row{grid-template-columns:1fr}
+  .packet-fields{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-nav" id="mobileNav"></div>
+<nav class="sidenav" id="sideNav"></nav>
+
+<div class="pw">
+
+  <!-- ══ 1: WHAT & WHY ══ -->
+  <div class="section-anchor" id="s-what">
+    <div id="heroWrap"></div>
+    <div class="section-strip" id="strip-1"></div>
+    <div class="mast">
+      <span class="eyebrow" id="eyebrow"></span>
+      <h1 id="headline"></h1>
+      <p class="deck" id="deck"></p>
+      <p class="ver" id="ver"></p>
+    </div>
+    <div class="def-card" id="defCard"></div>
+    <span class="slbl">Three founding principles</span>
+    <div class="principles-grid" id="principlesGrid"></div>
+  </div>
+
+  <!-- ══ 2: CANDIDATES ══ -->
+  <div class="section-anchor" id="s-candidates">
+    <div class="section-strip" id="strip-2"></div>
+    <span class="slbl">All current landrace candidates · Season 2026</span>
+    <table class="cand-table" id="candTable">
+      <thead><tr>
+        <th style="width:22%">Variety</th>
+        <th style="width:14%">Crop</th>
+        <th style="width:28%">Provenance</th>
+        <th style="width:11%">Generation</th>
+        <th style="width:11%">Environment</th>
+        <th style="width:6%">Priority</th>
+        <th style="width:8%">2026 Action</th>
+      </tr></thead>
+      <tbody id="candBody"></tbody>
+    </table>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider-wrap" id="dividerWrap"></div>
+
+  <!-- ══ 3: CROSSING MATRIX ══ -->
+  <div class="section-anchor" id="s-crossing">
+    <div class="section-strip" id="strip-3"></div>
+    <span class="slbl">Squash crossing matrix — what will cross with what</span>
+    <div class="matrix-card" id="matrixCard"></div>
+  </div>
+
+  <!-- ══ 4: ANNUAL CYCLE ══ -->
+  <div class="section-anchor" id="s-cycle">
+    <div class="section-strip" id="strip-4"></div>
+    <span class="slbl">Annual seed saving cycle — recurring every season</span>
+    <div class="cycle-wrap" id="cycleWrap"></div>
+
+    <span class="slbl" style="margin-top:1.5rem">Minimum seed packet data — every packet, every year</span>
+    <div class="packet-card" id="packetCard"></div>
+  </div>
+
+  <!-- ══ 5: PROTOCOLS ══ -->
+  <div class="section-anchor" id="s-protocol">
+    <div class="section-strip" id="strip-5"></div>
+    <span class="slbl">Extraction protocols by crop</span>
+    <div id="protocolsWrap"></div>
+  </div>
+
+  <!-- ══ 6: MULTI-YEAR PLAN ══ -->
+  <div class="section-anchor" id="s-plan">
+    <div class="section-strip" id="strip-6"></div>
+    <span class="slbl">The multi-year plan</span>
+    <div id="planWrap"></div>
+    <div class="closer"><p id="closerQ"></p></div>
+  </div>
+
+  <!-- LOGO + FOOTER -->
+  <div class="logo-bottom">
+    <img id="logoImg" src="" alt="">
+    <div class="logo-fb" id="logoFb"></div>
+  </div>
+  <div class="pgfoot" id="pgfoot"></div>
+
+</div>
+
+<script>
+/* ── NAV ── */
+function buildNav(){
+  const nav=document.getElementById('sideNav'),mob=document.getElementById('mobileNav');
+  CONFIG.sections.forEach(s=>{
+    const a=document.createElement('a');
+    a.href='#'+s.id;a.className='snav-item';a.dataset.sid=s.id;
+    a.innerHTML=`<div class="snav-bar" style="background:${s.color}"></div><div><span class="snav-num">${s.num}</span> <span class="snav-label" style="color:${s.color}">${s.label}</span></div>`;
+    nav.appendChild(a);
+    const m=document.createElement('div');m.className='mob-seg';m.dataset.sid=s.id;m.style.background=s.color;mob.appendChild(m);
+  });
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        const id=e.target.id;
+        document.querySelectorAll('.snav-item').forEach(el=>el.classList.toggle('active',el.dataset.sid===id));
+        document.querySelectorAll('.mob-seg').forEach(el=>el.classList.toggle('active',el.dataset.sid===id));
+      }
+    });
+  },{threshold:0.25});
+  CONFIG.sections.forEach(s=>{const el=document.getElementById(s.id);if(el)obs.observe(el);});
+}
+
+/* ── STRIPS ── */
+function buildStrips(){
+  CONFIG.sections.forEach(s=>{
+    const el=document.getElementById('strip-'+s.num);if(!el)return;
+    el.innerHTML=`<div class="strip-bar" style="background:${s.color}"></div><div class="strip-num" style="color:${s.color}">${String(s.num).padStart(2,'0')}</div><div><div class="strip-label" style="color:${s.color}">${s.label}</div></div>`;
+  });
+}
+
+/* ── HERO ── */
+function buildHero(){
+  const w=document.getElementById('heroWrap');
+  const img=new Image();img.className='hero-img';img.alt=CONFIG.images.hero.alt;img.src=CONFIG.images.hero.url;
+  img.onerror=()=>{w.innerHTML=`<div class="hero-ph"><span>${CONFIG.images.hero.alt}</span></div>`;};
+  w.appendChild(img);
+}
+
+/* ── DIVIDER ── */
+function buildDivider(){
+  const w=document.getElementById('dividerWrap');
+  const img=new Image();img.className='divider-img';img.alt=CONFIG.images.divider.alt;img.src=CONFIG.images.divider.url;
+  img.onerror=()=>{w.innerHTML=`<div class="divider-ph"><span>${CONFIG.images.divider.alt}</span></div>`;};
+  w.appendChild(img);
+}
+
+/* ── MASTHEAD ── */
+function buildMast(){
+  document.getElementById('eyebrow').textContent=CONFIG.meta.eyebrow;
+  document.getElementById('headline').innerHTML=CONFIG.meta.headline;
+  document.getElementById('deck').innerHTML=CONFIG.meta.deck;
+  document.getElementById('ver').textContent=CONFIG.meta.version;
+}
+
+/* ── DEFINITION ── */
+function buildDef(){
+  const d=document.getElementById('defCard');
+  d.innerHTML=`<div class="def-term">${CONFIG.definition.term}</div><div class="def-body">${CONFIG.definition.body}</div><div class="def-quote">${CONFIG.definition.quote}<cite>&mdash; ${CONFIG.definition.quoteAttrib}</cite></div>`;
+}
+
+/* ── PRINCIPLES ── */
+function buildPrinciples(){
+  const g=document.getElementById('principlesGrid');
+  CONFIG.principles.forEach(p=>{
+    const d=document.createElement('div');d.className='pcard';
+    d.innerHTML=`<div class="pnum">${p.num}</div><div class="ptitle">${p.title}</div><div class="pbody">${p.body}</div>`;
+    g.appendChild(d);
+  });
+}
+
+/* ── CANDIDATES ── */
+function buildCandidates(){
+  const tb=document.getElementById('candBody');
+  CONFIG.candidates.forEach(c=>{
+    const tr=document.createElement('tr');
+    const stars='★★★'.slice(0,4-c.priority)+'☆☆☆'.slice(0,c.priority-1);
+    const starHtml=`<span style="color:${c.priority===1?'#4A7C25':c.priority===2?'#6b4226':'#bbb'};font-size:.9rem;">${'★'.repeat(4-c.priority)}${'☆'.repeat(c.priority-1)}</span>`;
+    const tags=c.tags.map(t=>`<span class="tag tag-${t.type}">${t.label}</span>`).join('');
+    tr.innerHTML=`
+      <td><div class="cand-name">${c.name}</div></td>
+      <td style="font-size:.78rem">${c.crop}</td>
+      <td style="font-size:.78rem">${c.provenance}</td>
+      <td style="font-size:.78rem">${c.generation}</td>
+      <td>${tags}</td>
+      <td>${starHtml}</td>
+      <td style="font-size:.75rem;color:var(--txm)">${c.action}</td>
+    `;
+    tb.appendChild(tr);
+  });
+}
+
+/* ── CROSSING MATRIX ── */
+function buildMatrix(){
+  const card=document.getElementById('matrixCard');
+  const sp=CONFIG.crossingMatrix.species;
+  let h=`<div class="matrix-inner"><table class="matrix-table"><thead><tr><th style="text-align:left;background:var(--gd);color:#c5e0a8;padding:8px 10px;">Species</th>`;
+  sp.forEach(s=>{ h+=`<th style="background:var(--gd);color:#c5e0a8;">${s.name}<br><span style="font-size:.65rem;opacity:.6;font-weight:400">${s.sub}</span></th>`; });
+  h+=`</tr></thead><tbody>`;
+  CONFIG.crossingMatrix.crosses.forEach((row,ri)=>{
+    h+=`<tr><td class="row-head"><strong>${sp[ri].name}</strong><br><span style="font-size:.72rem;color:var(--txmu)">${sp[ri].sub}</span><br><span style="font-size:.68rem;font-style:italic;color:var(--gm)">${sp[ri].role}</span></td>`;
+    row.forEach(cell=>{ h+=`<td class="mx-${cell.type}">${cell.label}${cell.sub?`<span class="mx-sub">${cell.sub}</span>`:''}</td>`; });
+    h+=`</tr>`;
+  });
+  h+=`</tbody></table></div><div class="matrix-note">${CONFIG.crossingMatrix.note}</div>`;
+  card.innerHTML=h;
+}
+
+/* ── CYCLE ── */
+function buildCycle(){
+  const w=document.getElementById('cycleWrap');
+  let h=`<div style="font-family:var(--body);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txmu);text-align:center;margin-bottom:.85rem;">Recurring annually — every season compounds on the last</div><div class="cycle-steps">`;
+  CONFIG.cycle.forEach((s,i)=>{
+    if(i>0)h+=`<div class="carrow">→</div>`;
+    h+=`<div class="cstep"><span class="icon">${s.icon}</span><div class="clabel">${s.label}</div><div class="csub">${s.sub}</div></div>`;
+  });
+  h+=`<div class="carrow">↺</div></div>`;
+  w.innerHTML=h;
+}
+
+/* ── PACKET ── */
+function buildPacket(){
+  const c=document.getElementById('packetCard');
+  let h=`<div class="packet-title">Every saved seed packet must include all six fields</div><div class="packet-fields">`;
+  CONFIG.packetFields.forEach((f,i)=>{
+    h+=`<div class="pfield"><div class="pfnum">${i+1}</div><div><div class="pflabel">${f.label}</div><div class="pfdetail">${f.detail}</div></div></div>`;
+  });
+  h+=`</div>`;
+  c.innerHTML=h;
+}
+
+/* ── PROTOCOLS ── */
+function buildProtocols(){
+  const w=document.getElementById('protocolsWrap');
+  CONFIG.protocols.forEach(proto=>{
+    const d=document.createElement('div');d.className='proto-block';
+    let h=`<div class="proto-head"><span class="proto-crop" style="color:${proto.color}">${proto.crop}</span><span class="proto-method">— ${proto.method}</span></div><div class="proto-steps">`;
+    proto.steps.forEach(s=>{
+      h+=`<div class="pstep"><div class="psnum" style="color:${proto.color}">${s.num}</div><div class="pshead">${s.head}</div><div class="psbody">${s.body}</div></div>`;
+    });
+    h+=`</div>`;
+    d.innerHTML=h;
+    w.appendChild(d);
+  });
+}
+
+/* ── PLAN ── */
+function buildPlan(){
+  const w=document.getElementById('planWrap');
+  CONFIG.multiYearPlan.forEach(yr=>{
+    const d=document.createElement('div');
+    d.className='year-block';d.style.borderTopColor=yr.color;
+    let h=`<div class="year-head"><span class="year-yr" style="color:${yr.color}">${yr.year}</span><span class="year-title">${yr.title}</span></div>`;
+    yr.goals.forEach(g=>{
+      h+=`<div class="goal-row"><div class="gcrop" style="background:${g.color}">${g.crop}</div><div class="gtext">${g.text}</div></div>`;
+    });
+    d.innerHTML=h;
+    w.appendChild(d);
+  });
+  document.getElementById('closerQ').innerHTML=`&ldquo;${CONFIG.closerQuote}&rdquo;`;
+}
+
+/* ── LOGO + FOOTER ── */
+function buildFooter(){
+  const li=document.getElementById('logoImg');
+  li.src=CONFIG.images.logo.url;li.alt=CONFIG.images.logo.alt;
+  li.onerror=()=>{li.style.display='none';const fb=document.getElementById('logoFb');fb.textContent=CONFIG.farm.name;fb.style.display='block';};
+  const links=CONFIG.footerLinks.map(l=>`<a href="${l.url}">${l.label}</a>`).join(' · ');
+  document.getElementById('pgfoot').innerHTML=`${CONFIG.farm.name} · ${CONFIG.farm.location}<br>${links}<br><em>${CONFIG.farm.tagline}</em><br>${CONFIG.farm.acknowledgment}`;
+}
+
+/* ── BOOT ── */
+function boot(){
+  buildNav();buildStrips();buildHero();buildDivider();
+  buildMast();buildDef();buildPrinciples();
+  buildCandidates();buildMatrix();buildCycle();
+  buildPacket();buildProtocols();buildPlan();
+  buildFooter();
+}
+boot();
+</script>
+</body>
+</html>
